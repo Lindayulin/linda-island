@@ -1,55 +1,57 @@
 {
   "sector": {
-    "data_date": "2026-12-01",
-    "us_label": "12/1（二）",
-    "score": 65,
-    "prev_score": 61,
+    "data_date": "2026-12-02",
+    "us_label": "12/2（三）",
+    "score": 58,
+    "prev_score": 65,
     "regime_zh": "平衡",
-    "cyclical_pct": 18.3,
-    "defensive_pct": 13.3,
+    "cyclical_pct": 19.1,
+    "defensive_pct": 16.8,
     "up_names": [
+      "醫療",
+      "通訊服務",
       "科技",
-      "非必需消費",
       "工業",
-      "原物料",
-      "能源"
+      "非必需消費",
+      "能源",
+      "原物料"
     ],
     "top3": [
       {
-        "name": "通訊服務",
-        "ratio": 26.9,
-        "trend": "Down",
+        "name": "醫療",
+        "ratio": 32.3,
+        "trend": "Up",
         "oversold": false
       },
       {
-        "name": "醫療",
-        "ratio": 24.1,
-        "trend": "Down",
+        "name": "通訊服務",
+        "ratio": 26.9,
+        "trend": "Up",
         "oversold": false
       },
       {
         "name": "科技",
-        "ratio": 23.8,
+        "ratio": 26.4,
         "trend": "Up",
         "oversold": false
       }
     ],
     "oversold": [
       {
+        "name": "能源",
+        "ratio": 9.2,
+        "trend": "Up",
+        "oversold": true
+      },
+      {
         "name": "金融",
-        "ratio": 8.5,
+        "ratio": 9.1,
         "trend": "Down",
         "oversold": true
       },
       {
         "name": "原物料",
-        "ratio": 7.4,
-        "trend": "Up",
-        "oversold": true
-      },
-      {
-        "name": "能源",
-        "ratio": 2.6,
+        "ratio": 8.7,
         "trend": "Up",
         "oversold": true
       },
@@ -62,62 +64,62 @@
     ],
     "all": [
       {
-        "name": "通訊服務",
-        "ratio": 26.9,
-        "trend": "Down",
-        "oversold": false
-      },
-      {
         "name": "醫療",
-        "ratio": 24.1,
-        "trend": "Down",
-        "oversold": false
-      },
-      {
-        "name": "科技",
-        "ratio": 23.8,
+        "ratio": 32.3,
         "trend": "Up",
         "oversold": false
       },
       {
-        "name": "非必需消費",
-        "ratio": 16.9,
+        "name": "通訊服務",
+        "ratio": 26.9,
+        "trend": "Up",
+        "oversold": false
+      },
+      {
+        "name": "科技",
+        "ratio": 26.4,
         "trend": "Up",
         "oversold": false
       },
       {
         "name": "必需消費",
-        "ratio": 16.0,
+        "ratio": 19.3,
         "trend": "Down",
         "oversold": false
       },
       {
         "name": "工業",
-        "ratio": 15.2,
+        "ratio": 18.0,
         "trend": "Up",
         "oversold": false
       },
       {
         "name": "不動產",
-        "ratio": 13.0,
+        "ratio": 15.5,
         "trend": "Down",
         "oversold": false
       },
       {
+        "name": "非必需消費",
+        "ratio": 15.2,
+        "trend": "Up",
+        "oversold": false
+      },
+      {
+        "name": "能源",
+        "ratio": 9.2,
+        "trend": "Up",
+        "oversold": true
+      },
+      {
         "name": "金融",
-        "ratio": 8.5,
+        "ratio": 9.1,
         "trend": "Down",
         "oversold": true
       },
       {
         "name": "原物料",
-        "ratio": 7.4,
-        "trend": "Up",
-        "oversold": true
-      },
-      {
-        "name": "能源",
-        "ratio": 2.6,
+        "ratio": 8.7,
         "trend": "Up",
         "oversold": true
       },
@@ -140,19 +142,19 @@
         "direction": "走向擴散"
       },
       {
-        "key": "sector_rotation",
-        "name": "類股輪動",
-        "ratio": "XLY/XLP",
-        "weight": 10,
+        "key": "size_factor",
+        "name": "大小型股",
+        "ratio": "IWM/SPY",
+        "weight": 15,
         "score": 60,
-        "direction": "偏避險"
+        "direction": "大型股領先"
       },
       {
         "key": "equity_bond",
         "name": "股債關係",
         "ratio": "SPY/TLT",
         "weight": 15,
-        "score": 55,
+        "score": 60,
         "direction": "偏避險"
       },
       {
@@ -160,31 +162,31 @@
         "name": "殖利率曲線",
         "ratio": "SHY/TLT",
         "weight": 20,
-        "score": 50,
-        "direction": "趨平"
+        "score": 57,
+        "direction": "轉陡"
       },
       {
         "key": "credit_conditions",
         "name": "信用環境",
         "ratio": "HYG/LQD",
         "weight": 15,
-        "score": 49,
+        "score": 50,
         "direction": "轉緊"
       },
       {
-        "key": "size_factor",
-        "name": "大小型股",
-        "ratio": "IWM/SPY",
-        "weight": 15,
-        "score": 45,
-        "direction": "大型股領先"
+        "key": "sector_rotation",
+        "name": "類股輪動",
+        "ratio": "XLY/XLP",
+        "weight": 10,
+        "score": 50,
+        "direction": "偏避險"
       }
     ],
     "zone_zh": "多項指標進入轉換區",
-    "score": 55.9,
+    "score": 59.4,
     "signaling": 6,
-    "summary_zh": "等權重股開始追上權值股、資金偏向防禦、股債關係偏避險",
-    "generated_at": "2026-12-02 04:36:40"
+    "summary_zh": "等權重股開始追上權值股、大型股領先、股債關係偏避險",
+    "generated_at": "2026-12-03 00:28:53"
   },
   "calendar": [
     {
@@ -216,8 +218,14 @@
       "weekday": "三",
       "time": "21:30",
       "event": "PCE、GDP"
+    },
+    {
+      "date": "12/31",
+      "weekday": "四",
+      "time": "03:00",
+      "event": "FOMC 會議紀要"
     }
   ],
-  "mino_says": "最新收盤：通訊服務、醫療跑在前面，金融、原物料、能源、公用事業偏弱～11 個類股有 5 個趨勢向上喔！",
-  "updated_at": "2026-12-02 12:36"
+  "mino_says": "最新收盤：醫療、通訊服務跑在前面，能源、金融、原物料、公用事業偏弱～11 個類股有 7 個趨勢向上喔！",
+  "updated_at": "2026-12-03 08:28"
 }
