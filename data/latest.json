@@ -2,10 +2,10 @@
   "sector": {
     "data_date": "2026-12-28",
     "us_label": "12/28（一）",
-    "score": 66,
+    "score": 67,
     "prev_score": 62,
     "regime_zh": "平衡",
-    "cyclical_pct": 18.9,
+    "cyclical_pct": 19.0,
     "defensive_pct": 13.2,
     "up_names": [
       "通訊服務",
@@ -21,7 +21,7 @@
     "top3": [
       {
         "name": "通訊服務",
-        "ratio": 30.8,
+        "ratio": 31.1,
         "trend": "Up",
         "oversold": false
       },
@@ -67,7 +67,7 @@
     "all": [
       {
         "name": "通訊服務",
-        "ratio": 30.8,
+        "ratio": 31.1,
         "trend": "Up",
         "oversold": false
       },
@@ -164,7 +164,7 @@
         "name": "殖利率曲線",
         "ratio": "SHY/TLT",
         "weight": 20,
-        "score": 56,
+        "score": 57,
         "direction": "轉陡"
       },
       {
@@ -185,10 +185,10 @@
       }
     ],
     "zone_zh": "格局轉換進行中",
-    "score": 61.0,
+    "score": 61.2,
     "signaling": 6,
     "summary_zh": "大型股領先、等權重股開始追上權值股、股債關係偏避險",
-    "generated_at": "2026-12-29 00:46:44"
+    "generated_at": "2026-12-29 09:34:12"
   },
   "calendar": [
     {
@@ -217,5 +217,5 @@
     }
   ],
   "mino_says": "最新收盤：通訊服務、醫療跑在前面，不動產、原物料、金融、公用事業偏弱～11 個類股有 9 個趨勢向上喔！",
-  "updated_at": "2026-12-29 08:46"
+  "updated_at": "2026-12-29 17:34"
 }
