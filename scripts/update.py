@@ -6,6 +6,7 @@
 import json
 import subprocess
 import sys
+import traceback
 import datetime as dt
 from pathlib import Path
 
@@ -141,14 +142,41 @@ def fetch_calendar_full():
     return events
 
 
+def event_time(e):
+    """事件的公布時間（台灣時間）。資料缺漏或格式不對時回傳 None，不讓整個更新中斷。"""
+    v = e.get("announcement_datetime_utc")
+    if isinstance(v, str) and v:
+        try:
+            t = dt.datetime.fromisoformat(v.replace("Z", "+00:00"))
+            if t.tzinfo is None:
+                t = t.replace(tzinfo=dt.timezone.utc)
+            return t.astimezone(TW)
+        except ValueError:
+            pass
+    v = e.get("announcement_datetime")
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        try:
+            return dt.datetime.fromtimestamp(v, TW)
+        except (ValueError, OverflowError, OSError):
+            pass
+    return None
+
+
 def pick_calendar(events, days=28):
     now = dt.datetime.now(TW)
     seen, out = set(), []
     for e in events:
-        t = dt.datetime.fromisoformat(e["announcement_datetime_utc"]).astimezone(TW)
+        if not isinstance(e, dict):
+            continue
+        t = event_time(e)
+        if t is None:
+            print(f"[warn] 行事曆有一筆沒有時間，略過：{e.get('release')}", file=sys.stderr)
+            continue
         if not (now - dt.timedelta(hours=12) <= t <= now + dt.timedelta(days=days)):
             continue
-        name = EVENT_ZH.get(e["release"], e.get("name", ""))
+        name = EVENT_ZH.get(e.get("release"), e.get("name") or e.get("release") or "")
+        if not name:
+            continue
         key = (t.strftime("%m/%d"), name)
         if key in seen:
             continue
@@ -174,15 +202,24 @@ def main():
         try:
             new[key] = fn()
         except Exception as exc:  # 保留舊資料
+            traceback.print_exc()
             print(f"[warn] {key} 更新失敗，保留上次資料：{exc}", file=sys.stderr)
     try:
         events = fetch_calendar_full()
     except Exception as exc:
         print(f"[warn] 行事曆抓取失敗，改用上次存的完整行事曆：{exc}", file=sys.stderr)
         events = json.loads(CAL_FULL.read_text(encoding="utf-8")) if CAL_FULL.exists() else []
-    new["calendar"] = pick_calendar(events)
-    if "sector" in new:
-        new["mino_says"] = mino_says(new["sector"])
+    try:
+        new["calendar"] = pick_calendar(events)
+    except Exception as exc:  # 保留舊資料
+        traceback.print_exc()
+        print(f"[warn] 行事曆整理失敗，保留上次資料：{exc}", file=sys.stderr)
+    try:
+        if "sector" in new:
+            new["mino_says"] = mino_says(new["sector"])
+    except Exception as exc:  # 保留舊資料
+        traceback.print_exc()
+        print(f"[warn] 米諾的一句話更新失敗，保留上次資料：{exc}", file=sys.stderr)
     new["updated_at"] = dt.datetime.now(TW).strftime("%Y-%m-%d %H:%M")
     DATA.parent.mkdir(exist_ok=True)
     DATA.write_text(json.dumps(new, ensure_ascii=False, indent=2), encoding="utf-8")
