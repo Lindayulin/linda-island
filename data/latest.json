@@ -188,7 +188,7 @@
     "score": 61.0,
     "signaling": 6,
     "summary_zh": "大型股領先、等權重股開始追上權值股、股債關係偏避險",
-    "generated_at": "2026-12-29 00:45:37"
+    "generated_at": "2026-12-29 00:46:44"
   },
   "calendar": [
     {
@@ -201,19 +201,7 @@
       "date": "1/8",
       "weekday": "五",
       "time": "21:30",
-      "event": "Average Hourly Earnings、非農就業"
-    },
-    {
-      "date": "1/12",
-      "weekday": "二",
-      "time": "13:00",
-      "event": "10-Year Note Reopening Auction (announced 2027-01-07, settles 2027-01-15)"
-    },
-    {
-      "date": "1/13",
-      "weekday": "三",
-      "time": "13:00",
-      "event": "30-Year Bond Reopening Auction (announced 2027-01-07, settles 2027-01-15)"
+      "event": "非農就業"
     },
     {
       "date": "1/13",
@@ -226,20 +214,8 @@
       "weekday": "五",
       "time": "21:30",
       "event": "零售銷售"
-    },
-    {
-      "date": "1/20",
-      "weekday": "三",
-      "time": "13:00",
-      "event": "20-Year Bond Reopening Auction (announced 2027-01-14, settles 2027-01-22)"
-    },
-    {
-      "date": "1/21",
-      "weekday": "四",
-      "time": "13:00",
-      "event": "10-Year TIPS Auction (announced 2027-01-14, settles 2027-01-29)"
     }
   ],
   "mino_says": "最新收盤：通訊服務、醫療跑在前面，不動產、原物料、金融、公用事業偏弱～11 個類股有 9 個趨勢向上喔！",
-  "updated_at": "2026-12-29 08:45"
+  "updated_at": "2026-12-29 08:46"
 }
