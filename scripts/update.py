@@ -47,7 +47,7 @@ DIRECTION_PHRASE = {
 }
 EVENT_ZH = {
     "retail_sales": "零售銷售", "policy_minutes": "FOMC 會議紀要", "core_pce": "PCE", "pce": "PCE",
-    "gdp": "GDP", "employment": "非農就業", "non_farm_payrolls": "非農就業",
+    "gdp": "GDP", "employment": "非農就業", "average_hourly_earnings": "非農就業", "non_farm_payrolls": "非農就業",
     "non_farm_payrolls_change": "非農就業", "unemployment": "非農就業", "policy_rate": "FOMC 利率決議",
     "press_conference": "FOMC 利率決議", "core_inflation": "CPI", "inflation": "CPI",
 }
@@ -153,6 +153,8 @@ def event_time(e):
             return t.astimezone(TW)
         except ValueError:
             pass
+    if e.get("time_announced") is False:  # 時間還沒公布（例如公債標售），不顯示
+        return None
     v = e.get("announcement_datetime")
     if isinstance(v, (int, float)) and not isinstance(v, bool):
         try:
@@ -170,7 +172,6 @@ def pick_calendar(events, days=28):
             continue
         t = event_time(e)
         if t is None:
-            print(f"[warn] 行事曆有一筆沒有時間，略過：{e.get('release')}", file=sys.stderr)
             continue
         if not (now - dt.timedelta(hours=12) <= t <= now + dt.timedelta(days=days)):
             continue
